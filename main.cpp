@@ -120,7 +120,37 @@ int findMax(Node* head)
 //                     Генерация данных. Тут используем вашу функцию по генерации данных
 // ============================================================
 
-//int * crateArray(int size, int minVal, int maxVal, int type)
+int* createArray(size_t size, int randMin, int randMax, int type) {
+    if (randMin > randMax || size == 0) {
+        return NULL;
+    }
+
+    int* arr = (int*)malloc(size * sizeof(int));
+
+    if (arr == NULL) {
+        return NULL;
+    }
+
+    double step = (double)(randMax - randMin) / (size - 1);
+
+    if (type == 1 && size > 1) {
+        for (int i = 0; i < size; i++) {
+            arr[i] = randMin + (int)(i * step + 0.5);
+        }
+    }
+    else if (type == -1 && size > 1) {
+        for (int i = 0; i < size; i++) {
+            arr[i] = randMax - (int)(i * step + 0.5);
+        }
+    }
+    else {
+        for (size_t i = 0; i < size; i++) {
+            arr[i] = randMin + rand() % (randMax - randMin + 1) ;
+        }
+    }
+
+    return arr;
+}
 
 
 
