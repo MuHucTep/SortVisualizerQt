@@ -25,6 +25,8 @@
 #include <algorithm>
 #include <vector>
 
+#include <cstdlib>
+
 // ============================================================
 struct Node {
     int   value;
