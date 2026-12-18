@@ -273,7 +273,60 @@ bool stepBubble()
 // -------------------- Ваша сортировка -----------------
 bool someSort()
 {
+    if (!g.head || g.size < 2) return true;
 
+    // --- PhaseMove: двигаем индексы ---
+    if (g.phase == PhaseMove) {
+        if (!g.innerStarted) {
+            // начало прохода: iNode = последний элемент неотсортированной части
+            Node* p = g.head;
+            for (int k = 0; k < g.size - 1 - g.pass; k++)
+                p = p->next;
+            g.iNode   = p;
+            g.minNode = g.head;          // текущий максимум
+            g.jNode   = g.head->next;
+            g.key     = 0;
+            g.innerStarted = true;
+            return false;
+        }
+
+        if (g.jNode) {                   // сравниваем j с текущим максимумом
+            startBlink(g.jNode, g.minNode);
+            return false;
+        }
+
+        // j дошёл до конца неотсортированной части → готовим обмен
+        g.key = 1;
+        startBlink(g.minNode, g.iNode);
+        return false;
+    }
+
+    // --- PhaseAction: сравнение или обмен ---
+    if (g.phase == PhaseAction) {
+        if (g.key == 1) {                // обмен максимума с концом
+            if (g.minNode != g.iNode) {
+                std::swap(g.minNode->value, g.iNode->value);
+                g.swaps++;
+            }
+            g.pass++;
+            g.innerStarted = false;
+            g.key = 0;
+            g.iNode = g.jNode = g.minNode = nullptr;
+            g.comparing1 = g.comparing2 = nullptr;
+            g.phase = PhaseMove;
+            return g.pass >= g.size - 1;
+        }
+
+        g.comparisons++;
+        if (g.jNode->value > g.minNode->value)
+            g.minNode = g.jNode;
+
+        // j == iNode обработан → конец прохода (jNode = nullptr)
+        g.jNode = (g.jNode == g.iNode) ? nullptr : g.jNode->next;
+        g.comparing1 = g.comparing2 = nullptr;
+        g.phase = PhaseMove;
+        return false;
+    }
 
     return false;
 }
