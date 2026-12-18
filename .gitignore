@@ -52,3 +52,7 @@ CMakeCache.txt
 CMakeFiles
 CMakeScripts
 out/
+
+# Папки от IDE
+.qtcreator/
+.vscode/
