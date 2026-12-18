@@ -179,7 +179,9 @@ void generateNewData()
     //Тут задается общее количество переменных. и генерируются данные
     const int SIZE = 16;
     int *arr = createArray(SIZE, g.genMin, g.genMax, g.arrayType);
-    //createListFromArray(g.head, arr)
+    if (!arr) return;
+    buildListFromArray(&g.head, arr, SIZE);
+    free(arr);
     //Инициализация состояния g
     g.size     = SIZE;
     g.maxValue = findMax(g.head);
