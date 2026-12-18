@@ -57,7 +57,7 @@ struct State {
 
     int   genMin;
     int   genMax;
-    ArrayType   arrayType;
+    int   arrayType;
 
     // Индексы алгоритма
     int   pass;
@@ -592,7 +592,7 @@ private slots:
         timer->stop();
         g.genMin    = spinMin->value();
         g.genMax    = spinMax->value();
-        g.arrayType = comboType->currentIndex();
+        g.arrayType = (comboType->currentIndex() == 1) ? -1 : 0;
         generateNewData();
         resetAlgorithmState();
         updateStats();
@@ -619,7 +619,7 @@ private:
     void updateStats()
     {
         // что здесь объявляем????
-        const char* names[] = {"Bubble"};
+        const char* names[] = {"Bubble", "Selection"};
 
         statsLabel->setText(
             QString("[%1]   Сравнений: %2    Обменов: %3    Элементов: %4")
