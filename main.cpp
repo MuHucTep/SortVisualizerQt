@@ -102,10 +102,16 @@ Node* createNode(int value)
 // Подумайте, почему тут двойной указатель. Напришите ответ в комментариях кода
 void clearList(Node** head)
 {
-    //Реализовать самостоятельно
-
-
+    Node* p = *head;
+    while (p) {
+        Node* next = p->next;
+        delete p;
+        p = next;
+    }
+    *head = nullptr;
 }
+// Двойной указатель нужен, чтобы функция могла изменить сам head
+// в вызывающем коде (после очистки head должен стать NULL).
 
 //Создание списка из массива
 void buildListFromArray(Node** head, int *mas, int size)
