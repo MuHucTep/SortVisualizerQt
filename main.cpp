@@ -542,7 +542,7 @@ private slots:
 
         switch (g.algo) {
         case 0: done = stepBubble();     break;
-
+        case 1: done = someSort(); break;
         }
 
         updateStats();
