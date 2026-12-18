@@ -25,6 +25,8 @@
 #include <algorithm>
 #include <vector>
 
+#include <cstdlib>
+
 // ============================================================
 struct Node {
     int   value;
@@ -57,7 +59,7 @@ struct State {
 
     int   genMin;
     int   genMax;
-    ArrayType   arrayType;
+    int   arrayType;
 
     // Индексы алгоритма
     int   pass;
@@ -102,15 +104,27 @@ Node* createNode(int value)
 // Подумайте, почему тут двойной указатель. Напришите ответ в комментариях кода
 void clearList(Node** head)
 {
-    //Реализовать самостоятельно
-
-
+    Node* p = *head;
+    while (p) {
+        Node* next = p->next;
+        delete p;
+        p = next;
+    }
+    *head = nullptr;
 }
+// Двойной указатель нужен, чтобы функция могла изменить сам head в вызывающем коде (после очистки head должен стать NULL).
 
 //Создание списка из массива
 void buildListFromArray(Node** head, int *mas, int size)
 {
-    //????????????????????
+    clearList(head);
+    Node* tail = nullptr;
+    for (int i = 0; i < size; i++) {
+        Node* n = createNode(mas[i]);
+        if (!tail) *head = n;
+        else       tail->next = n;
+        tail = n;
+    }
 }
 
 
@@ -167,7 +181,9 @@ void generateNewData()
     //Тут задается общее количество переменных. и генерируются данные
     const int SIZE = 16;
     int *arr = createArray(SIZE, g.genMin, g.genMax, g.arrayType);
-    //createListFromArray(g.head, arr)
+    if (!arr) return;
+    buildListFromArray(&g.head, arr, SIZE);
+    free(arr);
     //Инициализация состояния g
     g.size     = SIZE;
     g.maxValue = findMax(g.head);
@@ -331,12 +347,6 @@ bool someSort()
     return false;
 }
 // -------------------- Insertion --------------------
-bool stepInsertion()
-{
-    //Эта функция не нужна, убрать!
-
-    return false;
-}
 
 // ============================================================
 //                   Рисуем bars. Эту функцию смотрим внимательно
@@ -432,7 +442,7 @@ public:
 
         comboAlgo = new QComboBox;
         comboAlgo->addItem("Bubble Sort");
-        comboAlgo->addItem("Your SORT!!!!!!");
+        comboAlgo->addItem("Selection Sort");
 
 
 
@@ -548,7 +558,7 @@ private slots:
 
         switch (g.algo) {
         case 0: done = stepBubble();     break;
-
+        case 1: done = someSort(); break;
         }
 
         updateStats();
@@ -598,7 +608,7 @@ private slots:
         timer->stop();
         g.genMin    = spinMin->value();
         g.genMax    = spinMax->value();
-        g.arrayType = comboType->currentIndex();
+        g.arrayType = (comboType->currentIndex() == 1) ? -1 : 0;
         generateNewData();
         resetAlgorithmState();
         updateStats();
@@ -625,7 +635,7 @@ private:
     void updateStats()
     {
         // что здесь объявляем????
-        const char* names[] = {"Bubble"};
+        const char* names[] = {"Bubble", "Selection"};
 
         statsLabel->setText(
             QString("[%1]   Сравнений: %2    Обменов: %3    Элементов: %4")
