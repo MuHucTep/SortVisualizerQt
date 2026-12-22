@@ -56,3 +56,9 @@ out/
 # Папки от IDE
 .qtcreator/
 .vscode/
+build/
+
+*.pro.user*
+*.qbs.user*
+*.autosave
+CMakeLists.txt.user*
